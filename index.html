@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latin through German</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient tutor; scholarly but warm, never fussy.
+   IDEA: a trilingual parallel-text edition: English, German, Latin facing each other row by row.
+   PICTURE: one sentence in three languages, endings colour-linked; shuffle the Latin, meaning holds.
+   COLOUR and TYPE: Pompeian red bands on white; case colours (blue nom, orange acc, green verb); Cinzel inscription titles, EB Garamond Latin, Source Sans prose.
+   LAYOUT: red title band with the hero trio, sticky lesson bar, then three-column rows that stack on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#131214);--ink:light-dark(#1c1a1d,#ecebee);--mut:light-dark(#5d5a61,#a9a5ad);
+--line:light-dark(#e6e2e4,#2d2a2f);--soft:light-dark(#f6f2f1,#1c1a1e);
+--red:light-dark(#8e1c1f,#5c1316);--redk:#fff;
+--n:light-dark(#1d5cb8,#86b6ff);--a:light-dark(#b85600,#ffaa5e);--v:light-dark(#157a4b,#63d39d);
+--d:light-dark(#7440ab,#c7a2ff);--g:light-dark(#8a6a00,#e8c94f);--b:light-dark(#b01f4e,#ff8fb0);--o:light-dark(#566170,#b0bac6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+html{scroll-padding-top:72px}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;text-wrap:balance;margin:0}
+.top{background:var(--red);color:var(--redk)}
+.top .kick{font-size:15px;opacity:.85;margin:0 0 12px}
+.top h1{font-size:clamp(34px,5vw,52px)}
+.top .lede{max-width:62ch;margin:14px 0 28px;font-size:17px;opacity:.95}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:rgba(255,255,255,.18);border-radius:10px;overflow:hidden}
+.trio>div{background:var(--bg);color:var(--ink);padding:22px 22px 20px}
+.trio .lab{font-size:13px;color:var(--mut);font-weight:600}
+.trio .s{font-size:clamp(21px,2.4vw,28px);line-height:1.25;margin:8px 0 10px}
+.trio .la .s{font-family:"EB Garamond",Georgia,serif;font-size:clamp(25px,2.9vw,34px);font-weight:500;transition:opacity .25s}
+.trio .how{font-size:15px;color:var(--mut)}
+.herobar{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:18px}
+.btn{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.top .btn{background:#fff;color:#8e1c1f;border-color:#fff}
+.btn:focus-visible,a:focus-visible,.opt:focus-visible,.cell:focus-visible{outline:3px solid var(--n);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:15px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block;background:#fff}
+b[class^=k-]{font-weight:700}
+.k-n{color:var(--n)}.k-a{color:var(--a)}.k-v{color:var(--v)}.k-d{color:var(--d)}.k-g{color:var(--g)}.k-b{color:var(--b)}.k-o{color:var(--o)}
+.trio b[class^=k-]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.bar .wrap{display:flex;align-items:center;gap:6px;padding:6px max(5vw,16px);overflow-x:auto}
+nav.bar a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px;white-space:nowrap}
+nav.bar a:hover{background:var(--soft)}
+.links{display:flex;gap:2px;flex:none}
+nav.bar a[aria-current]{background:var(--red);color:#fff}
+.pager .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pager .btn{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+.vh{font-family:Cinzel,Georgia,serif;font-size:22px;margin:28px 0 10px}
+.vh:first-child{margin-top:0}
+nav.bar .btn{flex:none;margin-left:auto;font-size:15px;color:var(--red);min-height:40px}
+:root[data-theme=dark] nav.bar .btn{color:#ff9a9a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) nav.bar .btn{color:#ff9a9a}}
+.lesson{background:var(--soft);border-top:6px solid var(--red)}
+.lesson h2{font-size:clamp(32px,4.4vw,48px)}
+.lesson .sub{font-family:"EB Garamond",serif;font-style:italic;font-size:22px;color:var(--mut);margin:6px 0 14px}
+.lesson ul{margin:8px 0 0;padding-left:20px;max-width:70ch}
+.lesson .ref{font-size:15px;color:var(--mut);margin-top:12px}
+section.sec{padding-top:clamp(28px,3.5vw,48px)}
+section.sec h3{font-size:clamp(22px,2.4vw,28px);color:var(--red)}
+:root[data-theme=dark] section.sec h3{color:#ff9a9a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) section.sec h3{color:#ff9a9a}}
+.intro{max-width:70ch;margin:10px 0 18px}
+.tri{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.r{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,.85fr)}
+.r+.r{border-top:1px solid var(--line)}
+.r.hd{background:var(--soft);font-size:13px;font-weight:700;color:var(--mut)}
+.r>div{padding:14px 18px}
+.r>div+div{border-left:1px solid var(--line)}
+.r.hd>div{padding:8px 18px}
+.cell.en{font-size:16.5px}
+.cell.de{font-size:16.5px}
+.cell.de .ex{font-size:18px;font-weight:600}
+.cell.de .note{display:block;color:var(--mut);font-size:15px;margin-top:6px}
+.cell.la{font-family:"EB Garamond",Georgia,serif;font-size:21px;line-height:1.4;background:light-dark(#fbf8f7,#18161a)}
+.cell.la .gl{display:block;font-family:"Source Sans 3",sans-serif;font-size:14px;color:var(--mut);margin-top:4px}
+body.hide .cell.la{cursor:pointer}
+body.hide .cell.la .t{filter:blur(7px);user-select:none;transition:filter .2s}
+body.hide .cell.la.shown .t{filter:none;user-select:auto}
+body.hide .cell.la:not(.shown)::after{content:"Tap to reveal";display:block;font:600 13px "Source Sans 3",sans-serif;color:var(--mut);margin-top:4px}
+table{border-collapse:collapse;width:100%}
+.scroll{overflow-x:auto}.tbl{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+thead th{background:var(--soft);font-size:13px;color:var(--mut);border-top:0}
+td.lat{font-family:"EB Garamond",serif;font-size:20px}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.quiz{display:grid;gap:16px}
+.q{border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.q .p{font-weight:600}
+.q .lt{font-family:"EB Garamond",serif;font-size:24px;margin:4px 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font:16px "Source Sans 3",sans-serif;min-height:44px;padding:8px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+.opt:hover{border-color:var(--mut)}
+.opt.ok{border-color:var(--v);background:light-dark(#e8f6ee,#123222)}
+.opt.no{border-color:var(--b);background:light-dark(#fcebf0,#3a1420)}
+.fb{margin-top:10px;font-size:15.5px;display:none}
+.q.done .fb{display:block}
+.score{font-weight:700;font-size:18px;margin:4px 0 14px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:760px){
+ .trio{grid-template-columns:minmax(0,1fr)}
+ .r{grid-template-columns:minmax(0,1fr)}
+ .r.hd{display:none}
+ .r>div+div{border-left:0;border-top:1px dashed var(--line)}
+ .cell::before{content:attr(data-l);display:block;font:700 12px "Source Sans 3",sans-serif;color:var(--mut);margin-bottom:2px}
+ .cols2{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 10px}td.lat{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap">
+  <p class="kick">A companion to Kurz &amp; Wojaczek, <i>Studium Latinum</i> (3rd ed.) · English · Deutsch · Latina</p>
+  <h1>Latin through German</h1>
+  <p class="lede">You already speak a language with cases. German marks who does what with its articles; Latin marks it with word endings. This course uses your German to explain Latin, lesson by lesson, in the same order as the book.</p>
+  <div class="trio" aria-label="One sentence in three languages">
+   <div><div class="lab">English: word order</div><div class="s" id="hEn"></div><div class="how">Swap the nouns and the meaning flips.</div></div>
+   <div><div class="lab">Deutsch: der Artikel</div><div class="s" id="hDe"></div><div class="how">„den“ zeigt das Objekt – egal, wo es steht.</div></div>
+   <div class="la"><div class="lab">Latina: the ending</div><div class="s" id="hLa"></div><div class="how" id="hHow">No articles at all. The endings do the work.</div></div>
+  </div>
+  <div class="herobar">
+   <button class="btn" id="shuffle" type="button">Shuffle the Latin word order</button>
+   <div class="legend"><span><i style="background:#86b6ff"></i>subject (nominative)</span><span><i style="background:#ffaa5e"></i>object (accusative)</span><span><i style="background:#63d39d"></i>verb ending</span></div>
+  </div>
+ </div>
+</header>
+
+<nav class="bar" aria-label="Lessons">
+ <div class="wrap">
+  <span class="links" id="navlinks"></span>
+  <button class="btn" id="hideBtn" type="button" aria-pressed="false">Hide Latin</button>
+ </div>
+</nav>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<main id="main"></main>
+
+<footer class="band"><div class="wrap">
+ Independent study notes to accompany <i>Studium Latinum</i> (Gebhard Kurz &amp; Günter Wojaczek, C.C. Buchner), not affiliated with the authors or the publisher. Explanations and examples are original. Lesson numbers follow the book; use the book’s own texts, exercises and vocabulary alongside this page. Pronunciation shown: traditional German school style.
+</div></footer>
+
+<script>
+{
+const m=s=>s.replace(/\[(\w):([^\]]+)\]/g,'<b class="k-$1">$2</b>');
+const row=r=>`<div class="r"><div class="cell en" data-l="English">${m(r[0])}</div><div class="cell de" data-l="Deutsch"><span class="ex">${m(r[1])}</span>${r[2]?`<span class="note">${m(r[2])}</span>`:''}</div><div class="cell la" data-l="Latina" tabindex="0"><span class="t">${m(r[3])}${r[4]?`<span class="gl">${r[4]}</span>`:''}</span></div></div>`;
+const tri=rows=>`<div class="tri"><div class="r hd"><div>English – explanation</div><div>Deutsch – Beispiel und Hinweis</div><div>Latina</div></div>${rows.map(row).join('')}</div>`;
+const sec=(id,h,intro,body)=>`<section class="sec" id="${id}"><h3>${h}</h3>${intro?`<p class="intro">${intro}</p>`:''}${body}</section>`;
+
+/* ---------- LECTIO 0 ---------- */
+const use=`<p class="intro">Each row has three parts. <b>Left:</b> the explanation, in English, including how Latin compares with German. <b>Middle:</b> German examples, with short notes in German that name grammar you already use without thinking. <b>Right:</b> the Latin. Colours link the parts: <b class="k-n">blue</b> = subject (nominative), <b class="k-a">orange</b> = direct object (accusative), <b class="k-v">green</b> = verb ending. Press <b>Hide Latin</b> to test yourself: the Latin column blurs, and you tap a cell to check. Work through the matching Lectio in the book alongside each section.</p>`;
+
+const pron=[
+["<b>C</b> before e, i, y, ae, oe sounds like German z (English “ts”).","Wie das Z in „Zeit“.","Vor a, o, u und vor Konsonanten bleibt c ein k.","Cicero → „Zizero“<br>Caesar → „Zäsar“"],
+["Everywhere else, <b>c</b> is a hard k.","Wie k in „Kater“.","","Marcus · cura · clamat"],
+["<b>V</b> is said like German w, which is the English v sound. (Keep in mind: German W = English V.)","Lateinisches v klingt wie deutsches w.","","vinum → „winum“<br>villa → „willa“"],
+["<b>ti</b> + vowel becomes “zi” (ts-i), as in German <i>Nation</i>. Not after s, t or x.","Wie in „Nation“ oder „Patient“.","Ausnahme nach s, t, x: bestia bleibt bestia.","gratia → „grazia“<br>natio → „nazio“"],
+["<b>ae</b> and <b>oe</b> are single vowels: German ä and ö. (ä is roughly the e in “bed”; ö is “bird” said with rounded lips.)","ae = ä, oe = ö","","Caesar → „Zäsar“<br>poena → „pöna“"],
+["<b>y</b> (in Greek loanwords) = German ü.","y = ü","","Lydia → „Lüdia“"],
+["<b>qu</b> = kw, as in English <i>quick</i>.","Wie in „Quelle“.","","aqua → „akwa“"],
+["Every letter is pronounced, including h and a final e. Latin has no silent letters.","Auch das h und das e am Wortende werden gesprochen.","","homo · mittere → „MIT-te-re“"]];
+const stress=[
+["Two-syllable words: stress the first syllable.","Zweisilbige Wörter: Betonung auf der ersten Silbe.","","RO-ma · DŌ-num"],
+["Longer words: stress the second-to-last syllable if it is <i>long</i>, otherwise the third-to-last. A syllable is long if its vowel is long (marked ā ē ī ō ū in vocabulary lists) or if two consonants follow the vowel.","Längere Wörter: Die vorletzte Silbe ist betont, wenn sie lang ist, sonst die drittletzte.","Lang = langer Vokal oder Vokal vor zwei Konsonanten.","a-MĪ-cus · lau-DĀ-re<br>DO-mi-nus · pu-EL-la"],
+["Vowel length matters for grammar, not only for sound. monēre (long ē) and mittere (short e) belong to different verb classes. That is why the vocabulary marks long vowels.","Die Vokallänge ist wichtig. Deshalb sind lange Vokale im Wortschatz mit einem Strich markiert.","","mo-NĒ-re · MIT-te-re"]];
+
+const cases=[
+["<b>Nominative</b>: the subject, i.e. who or what does the action. German question: <i>Wer oder was?</i>","[n:Der] Bauer arbeitet.","Wer arbeitet? → der Bauer = Nominativ (Subjekt).","Agricol[n:a] labora[v:t].","Lectio I"],
+["<b>Accusative</b>: the direct object, i.e. who or what the action is done to. German question: <i>Wen oder was?</i> English shows it only in pronouns (he → <i>him</i>).","Der Bauer lobt [a:den] Freund.","Wen lobt der Bauer? → den Freund = Akkusativ (Objekt).","Agricola amic[a:um] lauda[v:t].","Lectio I"],
+["<b>Genitive</b>: possession, “of”. English uses <i>'s</i> or <i>of</i>. German question: <i>Wessen?</i>","das Haus [g:des] Freundes","Wessen Haus? → des Freundes = Genitiv.","villa amic[g:ī]","Lectio IV"],
+["<b>Dative</b>: the indirect object: to or for whom. German question: <i>Wem?</i>","Markus gibt [d:dem] Freund ein Geschenk.","Wem gibt er etwas? → dem Freund = Dativ.","Marcus amic[d:ō] dōnum dat.","Lectio V"],
+["<b>Ablative</b>: Latin's extra case. It covers <i>with/by</i> (means), <i>from</i> (separation) and <i>in/at</i> (place and time). German has no ablative; it uses a preposition instead (mit, von, durch, in). So when you meet an ablative, ask: which German preposition fits?","Der Soldat kämpft [b:mit dem] Schwert.","Womit? Das Deutsche braucht hier eine Präposition, das Lateinische nur eine Endung.","Mīles gladi[b:ō] pugnat.","Lectio VI"],
+["<b>Vocative</b>: calling or addressing someone. Usually identical to the nominative; o-declension <i>-us</i> becomes <i>-e</i>.","Markus, komm!","Anrede: Im Deutschen ändert sich nichts.","Marc[o:e], venī!","Lectio III"]];
+
+const terms=[
+["<b>Subject</b> (Subjekt): the doer. Always nominative.","Subjekt: Wer oder was tut etwas?","","[n:Marcus] labōrat."],
+["<b>Predicate</b> (Prädikat): the verb, plus anything joined to the subject by “is”. In Latin it usually comes last.","Prädikat: Was tut das Subjekt? Meist das Verb.","","Marcus [v:labōrat]."],
+["<b>Object</b> (Objekt): the person or thing affected. The direct object is accusative.","Objekt: Wen oder was?","","Marcus [a:amīcum] vocat."],
+["<b>Conjugation</b> (Konjugation): changing a verb's ending for person, number and tense (I go, she go<i>es</i>). Latin verbs also fall into classes, which are called conjugations too.","Konjugieren = ein Verb beugen: ich lobe, du lobst, er lobt.","","lauda[v:t] · mone[v:t] · audi[v:t]"],
+["<b>Declension</b> (Deklination): changing a noun's or adjective's ending for case and number. Latin nouns fall into five classes; <i>Studium Latinum</i> calls the first two the a- and o-declension.","Deklinieren = ein Nomen beugen: der Freund, des Freundes, dem Freund, den Freund.","","amīc[n:us] · amīc[a:um]"],
+["<b>Gender</b> (Genus): masculine, feminine, neuter, as in German. Latin and German genders often differ, so learn the gender with each Latin noun.","der, die, das","Aber: villa ist feminin, „das Landhaus“ ist neutral.","villa (f) · templum (n) · servus (m)"]];
+
+/* ---------- LECTIO I ---------- */
+const verb=[
+["The ending <b>-t</b> means <i>he / she / it</i>. Latin normally drops the pronoun because the ending already says who acts. German has the same ending: er lob<b>t</b>, Latin lauda<b>t</b>.","Er lob[v:t]. · Sie lob[v:t].","Im Deutschen braucht man das Pronomen (er/sie/es). Im Lateinischen reicht die Endung.","Lauda[v:t].","= Er lobt. / Sie lobt."],
+["<b>a-conjugation</b>: infinitive in <i>-āre</i>. The ā stays before the ending.","loben → er lob[v:t]","a-Konjugation","laudāre → lauda[v:t]"],
+["<b>e-conjugation</b>: infinitive in <i>-ēre</i> (long ē).","mahnen → er mahn[v:t]","e-Konjugation","monēre → mone[v:t]"],
+["<b>i-conjugation</b>: infinitive in <i>-īre</i>.","hören → er hör[v:t]","i-Konjugation","audīre → audi[v:t]"],
+["<b>Consonant conjugation</b>: infinitive in <i>-ere</i> with a <i>short</i> e (no macron). The stem ends in a consonant (mitt-), so a linking <i>-i-</i> slips in: mitt-i-t.","schicken → er schick[v:t]","konsonantische Konjugation: Bindevokal -i-","mittere → mitti[v:t]"],
+["<b>Mixed (short-i) conjugation</b>: the infinitive looks like the consonant type (capere), but the stem keeps an i in many forms. In this person it simply gives capit.","fassen, nehmen → er nimm[v:t]","gemischte (kurzvokalische i-) Konjugation","capere → capi[v:t]"],
+["How do you tell <i>monēre</i> from <i>mittere</i>? Only by the vowel length. So learn every verb with its infinitive, macron included.","Merke: Immer den Infinitiv mitlernen!","","monēre (e-Konj.)<br>mittere (kons. Konj.)"]];
+
+const esse=[
+["<b>est</b> = <i>is</i>. As a linking verb it joins the subject to a description. Both sides are <b>nominative</b>, because nothing is done <i>to</i> the second noun. German shows this (“er ist <i>ein</i> Freund”, not “einen”); English can't.","Markus ist [n:ein] Freund.","Nach „sein“ steht auch im Deutschen der Nominativ (Gleichsetzungsnominativ).","Marc[n:us] amīc[n:us] est."],
+["With an adjective, Latin makes the adjective agree (bon<b>a</b>, feminine). German leaves it bare after “ist”.","Die Herrin ist gut.","Im Deutschen bleibt das Adjektiv nach „ist“ ungebeugt. Im Lateinischen passt es sich an.","Domin[n:a] bon[n:a] est."],
+["As a full verb, <b>est</b> means <i>exists / there is</i>. Watch out: German “es gibt” takes the accusative (“es gibt <i>einen</i> Gott”), but Latin keeps the nominative.","Gott existiert. / Es gibt einen Gott.","„Es gibt“ + Akkusativ ist typisch deutsch. Im Lateinischen steht der Nominativ.","De[n:us] est."]];
+
+const nom=[
+["<b>a-declension</b>: nominative ends in <i>-a</i>. Mostly feminine, but nouns for men (agricola farmer, nauta sailor) are masculine. Meaning beats form.","die Herrin · das Landhaus · der Bauer","Das deutsche Genus hilft nicht immer: villa ist feminin.","domin[n:a] (f) · vill[n:a] (f)<br>agricol[n:a] (m)"],
+["<b>o-declension, masculine</b>: nominative ends in <i>-us</i>.","der Herr · der Freund · der Sklave","","domin[n:us] · amīc[n:us] · serv[n:us]"],
+["<b>o-declension, neuter</b>: nominative ends in <i>-um</i>. Neuter is the German “das” gender, but not always for the same words.","das Geschenk · der Tempel · der Marktplatz","templum ist neutral, „der Tempel“ aber maskulin.","dōn[n:um] · templ[n:um] · for[n:um]"],
+["<b>3rd declension</b>: the nominative has no single ending, and the stem often changes. The accusative (next section) shows the real stem, so for now learn each noun as a pair: nominative + accusative. The genitive comes in Lectio IV.","der Senator · der König · der Mensch · die Mutter","","senātor · rēx · homō · māter"]];
+
+const acc=[
+["Rule of thumb: in the singular, the accusative <b>ends in -m</b>. a-declension <i>-am</i>, o-declension <i>-um</i>, 3rd declension <i>-em</i>.","der → den","Im Deutschen ändert sich nur der Artikel, und nur beim Maskulinum.","-[a:am] · -[a:um] · -[a:em]"],
+["German <i>die</i> is the same in nominative and accusative. Latin is clearer than German here: domin<b>a</b> (subject) vs domin<b>am</b> (object).","Markus lobt [a:die] Herrin.","Bei „die“ sehen Nominativ und Akkusativ gleich aus. Latein unterscheidet: domina / dominam.","Marcus domin[a:am] lauda[v:t]."],
+["Masculine <i>-us</i> becomes <i>-um</i>, just as German <i>der</i> becomes <i>den</i>.","Die Herrin ruft [a:den] Sklaven.","","Domina serv[a:um] voca[v:t]."],
+["Neuters never distinguish nominative and accusative, in Latin or in German (das Geschenk / das Geschenk). Context decides: here Marcus must be the subject.","Markus trägt [a:das] Geschenk.","Neutrum: Nominativ = Akkusativ, wie „das / das“.","Marcus dōn[a:um] porta[v:t]."],
+["<b>3rd declension</b>: add <i>-em</i> to the stem. The stem often differs from the nominative: rēx → rēg-em, homō → homin-em.","Der Kaufmann sieht [a:den] König.","","Mercātor rēg[a:em] vide[v:t]."],
+["Trap: <i>-um</i> can be a masculine accusative (servum) or a neuter nominative <i>or</i> accusative (dōnum). Check the dictionary form.","Die Endung allein reicht nicht.","Im Wortschatz nachsehen: Ist das Wort maskulin oder neutral?","servum = Akk.<br>dōnum = Nom. oder Akk."]];
+
+const order=[
+["Latin has <b>no articles</b>. <i>agricola</i> = “farmer”, “a farmer” or “the farmer”. When translating you choose der or ein from the context, as German speakers do anyway.","[n:Der/Ein] Bauer lobt [a:den/einen] Sklaven.","","Agricol[n:a] serv[a:um] lauda[v:t]."],
+["Because endings mark the roles, <b>word order is free</b>. The usual pattern is subject, object, verb, with the verb last, like a German subordinate clause (“…, weil der Bauer den Sklaven lobt”). Moving words changes the emphasis, not the meaning. English can't do this; German can, as long as the article shows the case.","[a:Den] Sklaven lobt [n:der] Bauer.","Wer lobt? Der Bauer, auch wenn er hinten steht.","Serv[a:um] agricol[n:a] lauda[v:t]."],
+["A method for every sentence: 1) find the verb (ending -t → he/she/it); 2) find the nominative, which is the subject; 3) find the accusative, which is the object. Only then translate.","Erst das Prädikat, dann das Subjekt (Wer?), dann das Objekt (Wen?).","","Rēg[a:em] senātor lauda[v:t].","→ Der Senator lobt den König."]];
+
+const adj=[
+["Adjectives <b>agree</b> with their noun in case, number and gender. German does this too (ein gut<i>er</i> Freund), only less regularly. <i>bonus, bona, bonum</i> use the o- and a-declension endings.","[n:ein guter] Freund · [n:eine gute] Herrin · [n:ein gutes] Geschenk","Nominativ","amīc[n:us] bon[n:us] · domin[n:a] bon[n:a]<br>dōn[n:um] bon[n:um]"],
+["In the accusative the adjective changes as well.","[a:einen guten] Freund · [a:eine gute] Herrin · [a:ein gutes] Geschenk","Akkusativ","amīc[a:um] bon[a:um] · domin[a:am] bon[a:am]<br>dōn[a:um] bon[a:um]"],
+["<b>3rd-declension adjectives</b> such as <i>fortis</i> (brave, strong) share one form for masculine and feminine: nominative <i>-is</i>, accusative <i>-em</i>.","der tapfere Senator → den tapferen Senator","","senātor fort[n:is] → senātōr[a:em] fort[a:em]"],
+["Agreement means the same gender, case and number, <i>not</i> the same-sounding ending. <i>agricola</i> is masculine, so it takes <i>bonus</i>.","ein guter Bauer","Nicht auf den Reim achten, sondern auf das Genus!","agricol[n:a] bon[n:us]<br><s>agricola bona</s>"],
+["Position: adjectives usually follow the noun. Adjectives of size and amount (magnus, parvus) often come first.","ein guter Freund · ein großer Tempel","","amīcus bonus · magnum templum"]];
+
+const qs=[
+["Which German sentence matches?","Agricola dominam laudat.",["Der Bauer lobt die Herrin.","Die Herrin lobt den Bauern."],0,"agricola is nominative (-a, no -m), so it is the subject; dominam has the accusative -m."],
+["Which German sentence matches?","Servum domina vocat.",["Der Sklave ruft die Herrin.","Die Herrin ruft den Sklaven."],1,"servum (-um) is the object even though it comes first. In German: „Den Sklaven ruft die Herrin.“"],
+["Nominative or accusative?","senātōrem",["Nominativ","Akkusativ"],1,"-em is the 3rd-declension accusative. The nominative is senātor."],
+["Which translation is right?","Marcus amīcus est.",["Markus hat einen Freund.","Markus ist ein Freund."],1,"est links two nominatives, like German „ist ein Freund“ (Gleichsetzungsnominativ)."],
+["Which is correct Latin for “a good farmer”?","agricola …",["agricola bona","agricola bonus"],1,"agricola is masculine, so the adjective takes the masculine form, even though the endings don't rhyme."],
+["Which German sentence matches?","Rēgem mercātor videt.",["Der Kaufmann sieht den König.","Der König sieht den Kaufmann."],0,"rēgem has -em, so it is the accusative and the object. mercātor has no -m, so it is the subject."],
+["Which infinitive belongs to mittit?","mittit",["mittāre","mittēre","mittere"],2,"Consonant conjugation: short -ere, with -i- before the ending: mitt-i-t."],
+["In this sentence, what case is dōnum?","Marcus dōnum portat.",["Nominativ","Akkusativ"],1,"Neuter dōnum looks the same in both cases. Marcus is already the subject, so dōnum must be the object."],
+["Which translation is right?","Domina bona est.",["Die Herrin ist gut.","Die gute Herrin ist."],0,"bona est is the predicate (Prädikat). German leaves „gut“ bare; Latin makes it agree."]];
+/* ---------- LECTIO II ---------- */
+const v2=[
+["The ending <b>-nt</b> means <i>they</i>. German uses -en (sie lob<i>en</i>); English uses no ending at all (they praise).","Sie lob[v:en].","Im Deutschen: sie + -en. Im Lateinischen reicht wieder die Endung.","Lauda[v:nt].","= Sie loben."],
+["<b>a- and e-conjugation</b>: the stem vowel stays in front of -nt.","sie loben · sie mahnen","","lauda[v:nt] · mone[v:nt]"],
+["<b>i-conjugation</b> and <b>mixed conjugation</b>: <i>-iunt</i>.","sie hören · sie nehmen","","audi[v:unt] · capi[v:unt]"],
+["<b>Consonant conjugation</b>: the linking vowel before -nt is <i>u</i>: mitt-u-nt.","sie schicken","Bindevokal hier: -u-","mitt[v:unt]"],
+["<b>esse</b>: <i>sunt</i> = they are.","sie sind","","sunt"],
+["Subject and verb agree in number: a plural subject takes <i>-nt</i>. That includes neuter plurals.","Die Tempel [v:sind] groß.","","Templ[n:a] magn[n:a] su[v:nt]."]];
+const nomPl=[
+["<b>a-declension</b>: <i>-ae</i>.","[n:die] Herrinnen · [n:die] Bauern","","domin[n:ae] · agricol[n:ae]"],
+["<b>o-declension, masculine</b>: <i>-ī</i>.","[n:die] Freunde · [n:die] Sklaven","","amīc[n:ī] · serv[n:ī]"],
+["<b>o-declension, neuter</b>: <i>-a</i>.","[n:die] Geschenke · [n:die] Tempel","","dōn[n:a] · templ[n:a]"],
+["<b>3rd declension, masculine and feminine</b>: stem + <i>-ēs</i>.","[n:die] Senatoren · [n:die] Könige · [n:die] Mütter","","senātōr[n:ēs] · rēg[n:ēs] · mātr[n:ēs]"],
+["<b>3rd declension, neuter</b>: stem + <i>-a</i>. Like every neuter, the singular has one form for nominative and accusative (nōmen, corpus).","der Name → die Namen · der Körper → die Körper","","nōmen → nōmin[n:a]<br>corpus → corpor[n:a]"],
+["<b>Golden rule</b>: a neuter plural ends in <i>-a</i> in the nominative and accusative, in every declension. German neuters likewise keep nominative = accusative (die Geschenke / die Geschenke).","Neutrum Plural: Nominativ = Akkusativ","Merke: Neutrum Plural immer auf -a!","dōn[n:a] · templ[n:a] · nōmin[n:a]"]];
+const accPl=[
+["Rule of thumb: the accusative plural ends in <b>-s</b> (<i>-ās, -ōs, -ēs</i>). Neuters keep <i>-a</i>.","[a:die] Herrinnen · [a:die] Freunde","Im Plural heißt der Artikel immer „die“, im Nominativ wie im Akkusativ.","domin[a:ās] · amīc[a:ōs] · rēg[a:ēs] · dōn[a:a]"],
+["German plural <i>die</i> never shows the case. Latin usually does, so again Latin is clearer than German.","Die Herrin ruft [a:die] Sklaven.","Wen ruft die Herrin? → die Sklaven = Akkusativ.","Domina serv[a:ōs] voca[v:t]."],
+["A full plural sentence: subject in <i>-ae</i>, object in <i>-ās</i>, verb in <i>-nt</i>.","[n:Die] Bauern loben [a:die] Herrinnen.","","Agricol[n:ae] domin[a:ās] lauda[v:nt]."],
+["<b>3rd declension</b>: the nominative and accusative plural are both <i>-ēs</i>, so a sentence can read either way, just as in German. Take the first noun as the subject unless the context says otherwise.","Die Senatoren sehen die Könige.","Auch im Deutschen zweideutig! Meist ist das erste Nomen das Subjekt.","Senātōrēs rēgēs vident."],
+["<b>Adjectives</b> follow the same patterns.","[n:gute] Freunde → [a:gute] Freunde<br>[n:gute] Herrinnen · [n:gute] Geschenke","","amīc[n:ī] bon[n:ī] → amīc[a:ōs] bon[a:ōs]<br>domin[n:ae] bon[n:ae] · dōn[n:a] bon[n:a]"],
+["3rd-declension adjectives: <i>fortēs</i> for masculine and feminine (nominative and accusative), <i>fortia</i> for neuters.","tapfere Senatoren · starke Körper","","senātōrēs fort[n:ēs] · corpora fort[n:ia]"],
+["Watch the ending <b>-a</b>: it can be a feminine nominative singular (domina) or a neuter plural (dōna). The verb often decides: <i>est</i> or <i>-t</i> means singular, <i>sunt</i> or <i>-nt</i> plural.","Die Herrin ist gut. · Die Geschenke sind gut.","Auf das Verb achten: Singular oder Plural?","Domina bona [v:est].<br>Dōna bona [v:sunt]."]];
+const q2=[
+["Which German sentence matches?","Servī dominum vocant.",["Der Sklave ruft die Herren.","Die Sklaven rufen den Herrn."],1,"servī (-ī) is nominative plural and vocant (-nt) is plural; dominum (-um) is accusative singular."],
+["Which German sentence matches?","Domina agricolās laudat.",["Die Herrin lobt die Bauern.","Die Bauern loben die Herrin."],0,"agricolās (-ās) is accusative plural, and laudat (-t) is singular, so domina is the subject."],
+["Singular or plural?","templa",["Singular","Plural"],1,"A neuter plural ends in -a. The singular is templum."],
+["Which verb form fits?","Amīcī ___ .",["labōrat","labōrant"],1,"A plural subject (-ī) needs -nt."],
+["3rd person plural of mittere?","mittere",["mittint","mittunt","mittent"],1,"Consonant conjugation: linking vowel u before -nt."],
+["Which German sentence matches?","Dōna magna sunt.",["Das Geschenk ist groß.","Die Geschenke sind groß."],1,"sunt is plural, so dōna is a neuter plural, not a feminine singular."],
+["Here, is rēgēs nominative or accusative?","Senātor rēgēs laudat.",["Nominativ","Akkusativ"],1,"-ēs could be either, but laudat is singular, so senātor is the subject and rēgēs the object."]];
+
+/* ---------- LECTIO III ---------- */
+const pres=[
+["Latin verbs have six personal endings: <b>-ō, -s, -t, -mus, -tis, -nt</b>. German has endings too (ich lob-e, du lob-st …); English has almost none.","ich lob[v:e] · du lob[v:st] · er lob[v:t]<br>wir lob[v:en] · ihr lob[v:t] · sie lob[v:en]","Wie im Deutschen zeigt die Endung die Person, nur ohne Pronomen.","laud[v:ō] · laudā[v:s] · lauda[v:t]<br>laudā[v:mus] · laudā[v:tis] · lauda[v:nt]"],
+["The 1st person singular (<i>I</i>) ends in <b>-ō</b>. In the a-conjugation the ā merges into it: lauda-ō → laudō.","ich lobe · ich mahne · ich höre","","laud[v:ō] · mone[v:ō] · audi[v:ō]"],
+["<b>Consonant conjugation</b>: the linking vowel is <i>i</i> before -s, -t, -mus and -tis, and <i>u</i> before -nt.","ich schicke · du schickst · wir schicken · sie schicken","","mitt[v:ō] · mitt[v:is] · mitt[v:imus] · mitt[v:unt]"],
+["<b>Mixed conjugation</b>: like the consonant type, but with an i in the 1st person singular and the 3rd plural: capiō, capiunt.","ich nehme · du nimmst · sie nehmen","","capi[v:ō] · cap[v:is] · capi[v:unt]"],
+["<b>esse</b> is irregular, like German <i>sein</i> and English <i>to be</i>. Learn it by heart.","ich bin · du bist · er ist · wir sind · ihr seid · sie sind","Auch im Deutschen unregelmäßig.","sum · es · est · sumus · estis · sunt"]];
+const ppers=[
+["Personal pronouns are usually left out. Latin uses them only for <b>emphasis or contrast</b>: where German would stress the pronoun, Latin writes it.","ICH arbeite, DU schläfst.","Betonung im Deutschen = Pronomen im Lateinischen.","[n:Ego] labōr[v:ō], [n:tū] dormī[v:s]."],
+["Nominative and accusative: <i>ego / mē</i>, <i>tū / tē</i>, <i>nōs / nōs</i>, <i>vōs / vōs</i>. German: ich / mich, du / dich, wir / uns, ihr / euch.","[n:ich] → [a:mich] · [n:du] → [a:dich]<br>[n:wir] → [a:uns] · [n:ihr] → [a:euch]","","[n:ego] → [a:mē] · [n:tū] → [a:tē]<br>[n:nōs] → [a:nōs] · [n:vōs] → [a:vōs]"],
+["With the accusative:","Ich lobe [a:dich]. · Du rufst [a:mich].","","[a:Tē] laud[v:ō]. · [a:Mē] vocā[v:s]."],
+["<i>nōs</i> and <i>vōs</i> look the same in both cases, so let the verb ending tell you which one is the subject.","Wir sehen euch.","Die Verbendung -mus zeigt: „wir“ ist das Subjekt.","Nōs vōs vidē[v:mus]."]];
+const imp=[
+["The <b>imperative singular</b> (an order to one person) is the bare present stem: take the infinitive and drop -re. Consonant and mixed verbs end in -e.","Lob! · Hör! · Schick!","Imperativ Singular: Befehl an eine Person (du).","laudā! · monē! · audī! · mitte! · cape!"],
+["The <b>imperative plural</b> (to several people) adds <i>-te</i>; consonant and mixed verbs use <i>-ite</i>. German has the same split: lob! / lobt!","Lobt! · Hört! · Schickt!","Imperativ Plural: Befehl an mehrere (ihr).","laudā[v:te]! · audī[v:te]! · mitt[v:ite]! · cap[v:ite]!"],
+["Four common verbs have a short singular: <i>dīc!</i> (say), <i>dūc!</i> (lead), <i>fac!</i> (do), <i>fer!</i> (carry). Their plurals are regular (dīcite, dūcite, facite), except <i>ferte</i>. For <i>esse</i>: <i>es!</i> / <i>este!</i>","Sag! · Führ! · Mach! · Sei! / Seid!","","dīc! · dūc! · fac! · fer!<br>es! / este!"]];
+const inf=[
+["The <b>present infinitive</b> (-āre, -ēre, -īre, -ere, esse) is the “to” form. As in German, it often completes another verb and goes to the end, with no word for “zu”.","Der Sklave muss arbeiten.","Wie im Deutschen: Modalverb + Infinitiv am Ende.","Servus labōrā[v:re] dēbet."],
+["An infinitive can also be the subject. It counts as neuter, so an adjective describing it is neuter too.","Irren ist menschlich.","Der Infinitiv „Irren“ ist hier das Subjekt.","Errā[v:re] hūmān[n:um] est."]];
+const voc=[
+["The <b>vocative</b> addresses someone. It is the same as the nominative, except for o-declension nouns in <i>-us</i>, which change to <i>-e</i>.","Markus, komm! · Herrin, hör!","Anrede (Vokativ): Im Deutschen ändert sich nichts.","Marc[o:e], venī! · Domina, audī!"],
+["Nouns in <i>-ius</i> shorten to <i>-ī</i>. The plural vocative is always the same as the nominative.","Sohn, komm! · Freunde, kommt!","","Fīl[o:ī], venī! · Amīcī, venīte!"],
+["Greeting: <i>salvē</i> to one person, <i>salvēte</i> to several. It is an imperative (“be well!”).","Sei gegrüßt, Markus! · Seid gegrüßt, Freunde!","Singular und Plural wie beim Imperativ.","Salvē, Marce! · Salvēte, amīcī!"]];
+const q3=[
+["Who is doing it?","labōrāmus",["ihr","wir","sie"],1,"-mus = wir."],
+["Which German sentence matches?","Tē vocō.",["Du rufst mich.","Ich rufe dich."],1,"vocō (-ō) = ich; tē is the accusative of tū."],
+["Imperative plural of audīre?","audīre",["audī!","audīte!","audiunt"],1,"An order to several people: stem + -te."],
+["Which form means “ihr seid”?","esse",["estis","sumus","sunt"],0,"sum, es, est, sumus, estis, sunt."],
+["Vocative of Marcus?","Marcus",["Marcus!","Marce!","Marcum!"],1,"o-declension nouns in -us take -e in the vocative."],
+["Which German sentence matches?","Ego labōrō, tū dormīs.",["Ich arbeite, du schläfst.","Du arbeitest, ich schlafe."],0,"labōrō (-ō) = ich; dormīs (-s) = du. The pronouns add emphasis: ICH arbeite, DU schläfst."],
+["1st person plural of mittere?","mittere",["mittāmus","mittimus","mittumus"],1,"Consonant conjugation: linking vowel i before -mus."]];
+
+/* ---------- LECTIO IV ---------- */
+const gen=[
+["The <b>genitive</b> marks possession and answers “whose?” or “of what?”. English uses <i>'s</i> or <i>of</i>; German has a genitive case: <i>Wessen?</i>","das Landhaus [g:des Herrn]","Wessen Landhaus? → des Herrn = Genitiv.","villa domin[g:ī]"],
+["Spoken German often avoids the genitive (“das Landhaus von dem Freund”). Latin never does: a noun that belongs to another noun goes into the genitive.","das Landhaus [g:des Freundes]","Umgangssprache: „von dem Freund“. Latein: immer der Genitiv.","villa amīc[g:ī]"],
+["<b>Singular</b>: a-declension <i>-ae</i>, o-declension <i>-ī</i>, 3rd declension <i>-is</i>.","[g:der] Herrin · [g:des] Herrn · [g:des] Senators","","domin[g:ae] · domin[g:ī] · senātōr[g:is]"],
+["<b>Plural</b>: <i>-ārum</i>, <i>-ōrum</i>, and <i>-um</i> in the 3rd declension. The long ā or ō followed by -rum is easy to spot.","[g:der] Herrinnen · [g:der] Herren · [g:der] Senatoren","Genitiv Plural: immer „der“.","domin[g:ārum] · domin[g:ōrum] · senātōr[g:um]"],
+["Some 3rd-declension nouns (the “i-stems”) take <i>-ium</i> in the genitive plural, e.g. <i>cīvium</i> (of the citizens). The book marks these as they come.","[g:der] Bürger","","cīv[g:ium]"],
+["The genitive may stand before or after its noun.","die Freiheit [g:des Volkes]","","lībertās popul[g:ī]<br>popul[g:ī] lībertās"],
+["Sometimes German needs a preposition where Latin simply uses the genitive: love <i>of</i> one's country = Liebe <i>zum</i> Vaterland.","die Liebe [g:zum Vaterland]","Hier braucht das Deutsche eine Präposition.","amor patri[g:ae]"]];
+const dict=[
+["<b>Now the dictionary form makes sense</b>: nominative + genitive + gender. The genitive tells you the declension and, in the 3rd declension, the real stem. From here on, learn every noun this way, as the book does.","Nominativ + Genitiv + Genus","Der Genitiv zeigt die Deklination und den Wortstamm.","domina, domin[g:ae] f<br>dominus, domin[g:ī] m<br>rēx, rēg[g:is] m"],
+["The genitive ending names the declension: <i>-ae</i> = a-declension, <i>-ī</i> = o-declension, <i>-is</i> = 3rd declension.","der Herrin · des Herrn · des Königs","","-ae → a-Dekl.<br>-ī → o-Dekl.<br>-is → 3. Dekl."],
+["Watch out: <i>-ae</i> and <i>-ī</i> can also be nominative plural. The verb decides: a plural verb points to a plural subject.","Die Herrinnen arbeiten. · das Landhaus der Herrin","„-ae“: Nominativ Plural oder Genitiv Singular? Auf das Verb achten!","Domin[n:ae] labōra[v:nt].<br>villa domin[g:ae]"]];
+const tas=[
+["The suffix <b>-tās, -tātis</b> (feminine, 3rd declension) turns adjectives into abstract nouns, like German <i>-heit / -keit</i>. English borrowed many of these as <b>-ty</b>.","frei → die Freiheit","-tās = -heit / -keit","līber → lībertās, lībertātis f","English: liberty"],
+["Another example.","wahr → die Wahrheit","","vērus → vēritās, vēritātis f","English: verity"],
+["Another example.","menschlich → die Menschlichkeit","","hūmānus → hūmānitās, hūmānitātis f","English: humanity"],
+["The suffix also forms some nouns from other nouns: <i>cīvis</i> (citizen) → <i>cīvitās</i> (the citizens as a body; the state).","der Bürger → die Bürgerschaft, der Staat","","cīvis → cīvitās, cīvitātis f","English: city"],
+["Every -tās noun is feminine and follows the 3rd declension: accusative <i>-tātem</i>, genitive <i>-tātis</i>.","Wir lieben [a:die Freiheit].","","Lībertāt[a:em] amā[v:mus]."]];
+const q4=[
+["Which German phrase matches?","villa senātōris",["der Senator des Landhauses","das Landhaus des Senators"],1,"-is is the 3rd-declension genitive singular."],
+["Genitive plural of rēx, rēgis?","rēx, rēgis m",["rēgum","rēgōrum","rēgārum"],0,"3rd declension: stem + -um."],
+["Here, what is dominae?","Dominae labōrant.",["Genitiv Singular","Nominativ Plural"],1,"labōrant is plural, so dominae is the subject: Die Herrinnen arbeiten."],
+["Which declension?","cīvitās, cīvitātis f",["a-Deklination","o-Deklination","3. Deklination"],2,"A genitive in -is means 3rd declension."],
+["What does vēritās mean?","vēritās",["die Wahrheit","der Wert","die Freiheit"],0,"vērus (wahr) + -tās (-heit)."],
+["Which German phrase matches?","amor patriae",["die Liebe des Vaters","die Liebe zum Vaterland"],1,"patria = Vaterland. German uses a preposition where Latin uses the genitive."]];
+
+/* ---------- TEST I–IV ---------- */
+const qt=[
+["Which German sentence matches?","Puellae dōna amīcōrum portant.",["Die Mädchen tragen die Geschenke der Freunde.","Das Mädchen trägt die Geschenke der Freunde."],0,"portant is plural, so puellae is a nominative plural; amīcōrum is a genitive plural."],
+["Who is doing it?","audītis",["du","ihr","sie"],1,"-tis = ihr."],
+["Accusative plural of dominus?","dominus, -ī m",["dominī","dominōs","dominōrum"],1,"o-declension accusative plural: -ōs."],
+["Which German sentence matches?","Laudāte mē!",["Lobt mich!","Lob mich!","Wir loben mich."],0,"-te is the plural imperative; mē = mich."],
+["Which is correct Latin for “Die Bauern sind gut”?","agricola, -ae m",["Agricolae bonae sunt.","Agricolae bonī sunt."],1,"agricola is masculine, so the adjective takes the masculine plural -ī."],
+["Genitive singular of nōmen?","nōmen, ___ n",["nōminis","nōmenis","nōmī"],0,"3rd declension: stem nōmin- + -is."],
+["Which German sentence matches?","Rēgem cīvitātis vidēmus.",["Wir sehen den König des Staates.","Der König sieht den Staat."],0,"vidēmus = wir sehen; rēgem is the accusative, cīvitātis the genitive."],
+["Which cases are possible for dōna?","dōna",["Nominativ oder Akkusativ Plural","nur Nominativ Singular"],0,"A neuter plural is -a in both cases."],
+["Imperative singular of mittere?","mittere",["mitte!","mitti!","mittite!"],0,"Consonant conjugation: the singular ends in -e; mittite is the plural."],
+["Which form means “wir sind”?","esse",["sumus","sunt","estis"],0,"sum, es, est, sumus, estis, sunt."],
+["Which German sentence matches?","Errāre hūmānum est.",["Irren ist menschlich.","Der Mensch irrt."],0,"The infinitive is the subject; hūmānum is neuter to match it."],
+["Which case is senātōrum?","senātōrum",["Genitiv Plural","Akkusativ Singular"],0,"3rd-declension genitive plural: -um after the stem senātōr-."]];
+
+/* ---------- reference tables ---------- */
+const T=(head,rows,cls='')=>`<div class="tbl scroll"><table class="${cls}"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${i?' class="lat"':''}>${m(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const endNouns=T(['Case','a-decl. (f)','o-decl. (m)','o-decl. (n)','3rd decl. (m/f)','3rd decl. (n)'],[
+['<b>Singular</b>','','','','',''],
+['Nominative','domin[n:a]','domin[n:us]','dōn[n:um]','senātor','nōmen'],
+['Genitive','domin[g:ae]','domin[g:ī]','dōn[g:ī]','senātōr[g:is]','nōmin[g:is]'],
+['Accusative','domin[a:am]','domin[a:um]','dōn[a:um]','senātōr[a:em]','nōmen'],
+['Vocative','domin[o:a]','domin[o:e]','dōn[o:um]','senātor','nōmen'],
+['<b>Plural</b>','','','','',''],
+['Nominative','domin[n:ae]','domin[n:ī]','dōn[n:a]','senātōr[n:ēs]','nōmin[n:a]'],
+['Genitive','domin[g:ārum]','domin[g:ōrum]','dōn[g:ōrum]','senātōr[g:um]','nōmin[g:um]'],
+['Accusative','domin[a:ās]','domin[a:ōs]','dōn[a:a]','senātōr[a:ēs]','nōmin[a:a]'],
+['Vocative','domin[o:ae]','domin[o:ī]','dōn[o:a]','senātōr[o:ēs]','nōmin[o:a]']]);
+const endVerbs=T(['Person','a-conj.','e-conj.','i-conj.','consonant','mixed','esse'],[
+['ich','laud[v:ō]','mone[v:ō]','audi[v:ō]','mitt[v:ō]','capi[v:ō]','sum'],
+['du','laudā[v:s]','monē[v:s]','audī[v:s]','mitti[v:s]','capi[v:s]','es'],
+['er / sie / es','lauda[v:t]','mone[v:t]','audi[v:t]','mitti[v:t]','capi[v:t]','est'],
+['wir','laudā[v:mus]','monē[v:mus]','audī[v:mus]','mitti[v:mus]','capi[v:mus]','sumus'],
+['ihr','laudā[v:tis]','monē[v:tis]','audī[v:tis]','mitti[v:tis]','capi[v:tis]','estis'],
+['sie','lauda[v:nt]','mone[v:nt]','audi[v:unt]','mitt[v:unt]','capi[v:unt]','sunt'],
+['Imperative sg.','laudā!','monē!','audī!','mitte!','cape!','es!'],
+['Imperative pl.','laudā[v:te]!','monē[v:te]!','audī[v:te]!','mitti[v:te]!','capi[v:te]!','este!'],
+['Infinitive','laudā[v:re]','monē[v:re]','audī[v:re]','mitte[v:re]','cape[v:re]','esse']]);
+const endPron=T(['','ich','du','wir','ihr'],[['Nominative','[n:ego]','[n:tū]','[n:nōs]','[n:vōs]'],['Accusative','[a:mē]','[a:tē]','[a:nōs]','[a:vōs]']]);
+
+/* ---------- vocabulary ---------- */
+const V={
+'I':[["agricola, -ae m","der Bauer","farmer"],["amīca, -ae f","die Freundin","friend (f)"],["amīcus, -ī m","der Freund","friend"],["domina, -ae f","die Herrin","mistress, lady"],["dominus, -ī m","der Herr","master, lord"],["servus, -ī m","der Sklave","slave"],["villa, -ae f","das Landhaus","country house"],["dōnum, -ī n","das Geschenk","gift"],["templum, -ī n","der Tempel","temple"],["forum, -ī n","der Marktplatz, das Forum","forum, marketplace"],["senātor, senātōris m","der Senator","senator"],["mercātor, mercātōris m","der Kaufmann","merchant"],["rēx, rēgis m","der König","king"],["homō, hominis m","der Mensch","human being"],["māter, mātris f","die Mutter","mother"],["pater, patris m","der Vater","father"],["deus, -ī m","der Gott","god"],["bonus, -a, -um","gut","good"],["magnus, -a, -um","groß","big, great"],["parvus, -a, -um","klein","small"],["fortis, forte","tapfer, stark","brave, strong"],["laudāre","loben","to praise"],["vocāre","rufen","to call"],["portāre","tragen","to carry"],["labōrāre","arbeiten","to work"],["monēre","mahnen, ermahnen","to warn, remind"],["vidēre","sehen","to see"],["audīre","hören","to hear"],["mittere","schicken","to send"],["capere","fassen, nehmen","to take, seize"],["esse (est)","sein (ist)","to be (is)"],["et","und","and"],["sed","aber","but"],["nōn","nicht","not"]],
+'II':[["nōmen, nōminis n","der Name","name"],["corpus, corporis n","der Körper","body"],["tempus, temporis n","die Zeit","time"],["puella, -ae f","das Mädchen","girl"],["fīlius, -ī m","der Sohn","son"],["fīlia, -ae f","die Tochter","daughter"],["nauta, -ae m","der Seemann","sailor"],["venīre","kommen","to come"],["vīvere","leben","to live"],["clāmāre","rufen, schreien","to shout"]],
+'III':[["ego, mē","ich, mich","I, me"],["tū, tē","du, dich","you (sg.)"],["nōs","wir, uns","we, us"],["vōs","ihr, euch","you (pl.)"],["dormīre","schlafen","to sleep"],["dēbēre","müssen; schulden","must; to owe"],["cupere","wünschen, begehren","to desire"],["dīcere (dīc!)","sagen","to say"],["dūcere (dūc!)","führen","to lead"],["facere (fac!)","machen, tun","to make, do"],["errāre","irren","to err, wander"],["hūmānus, -a, -um","menschlich","human"],["salvē! / salvēte!","sei / seid gegrüßt!","hello!"],["cūr?","warum?","why?"]],
+'IV':[["patria, -ae f","das Vaterland, die Heimat","homeland"],["populus, -ī m","das Volk","people"],["amor, amōris m","die Liebe","love"],["cīvis, cīvis m (Gen. Pl. cīvium)","der Bürger","citizen"],["cīvitās, cīvitātis f","die Bürgerschaft, der Staat","state, citizenry"],["lībertās, lībertātis f","die Freiheit","freedom"],["vēritās, vēritātis f","die Wahrheit","truth"],["vērus, -a, -um","wahr","true"],["multus, -a, -um","viel","much, many"],["clārus, -a, -um","hell; berühmt","bright; famous"],["amāre","lieben","to love"]]};
+const vocabH=Object.entries(V).map(([k,l])=>`<h4 class="vh">Lectio ${k}</h4><div class="tbl"><table class="stack"><thead><tr><th>Latina</th><th>Deutsch</th><th>English</th></tr></thead><tbody>${l.map(v=>`<tr><td class="lat">${v[0]}</td><td>${v[1]}</td><td>${v[2]}</td></tr>`).join('')}</tbody></table></div>`).join('');
+
+/* ---------- quizzes ---------- */
+const quizzes={};
+const quizH=(id,qs)=>{quizzes[id]=qs;return `<p class="score" data-score="${id}">Score: 0 / ${qs.length}</p><div class="quiz" data-quiz="${id}">${qs.map((q,i)=>`<div class="q"><div class="p">${i+1}. ${q[0]}</div><div class="lt">${q[1]}</div><div class="opts">${q[2].map((o,j)=>`<button class="opt" type="button" data-i="${i}" data-o="${j}">${o}</button>`).join('')}</div><div class="fb"></div></div>`).join('')}</div><p><button class="btn reset" type="button" data-reset="${id}">Start again</button></p>`};
+
+/* ---------- views ---------- */
+const head=(t,sub,intro,list)=>`<div class="band lesson"><div class="wrap"><h2>${t}</h2><p class="sub">${sub}</p><p class="intro" style="margin:0">${intro}</p>${list?`<ul>${list.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div></div>`;
+const body=s=>`<div class="band" style="padding-top:0"><div class="wrap">${s}</div></div>`;
+const views=[
+{id:'lectio-0',nav:'0 · Basics',html:head('Lectio 0','Fundamenta: before the book’s first lesson','How to use this page, how to pronounce Latin, and the one idea everything else rests on: cases.')+body(
+ sec('use','How to use this page','',use)+
+ sec('pronunciation','Pronunciation','This page uses the <b>traditional German school pronunciation</b> that most German Latin teachers use. English-speaking schools usually teach the restored classical pronunciation instead (Cicero = “Kikero”, v = English w). Either is fine; choose one and stick to it.',tri(pron))+
+ sec('stress','Where the stress falls','',tri(stress))+
+ sec('cases','Cases: the key idea','English has almost lost its cases: only pronouns still show them (he / him / his, who / whom), and word order does the rest. German keeps four cases and shows them mostly on the <b>article</b> (der / den / dem / des). Latin has <b>no articles</b>: the case sits in the <b>ending of the noun itself</b>. It has six cases, the four German ones plus two more. Lectio I uses only the first two; the rest come later.',tri(cases))+
+ sec('terms','Grammar words you will meet','<i>Studium Latinum</i> explains grammar in German school terms. Here they are, with what they mean.',tri(terms)))},
+{id:'lectio-1',nav:'Lectio I',html:head('Lectio I','Lectio prima','Matches Lectio I in the book:',['Verbs: 3rd person singular present active, all conjugations','<i>esse</i> as a full verb and as a linking (auxiliary) verb','Nouns and adjectives: nominative and accusative singular (a-, o- and 3rd declension)','Neuter singular (o-declension)'])+body(
+ sec('verbs','1 · The verb: he, she, it','Latin puts the verb last and builds the person into its ending. This lesson needs one ending: <b class="k-v">-t</b>.',tri(verb))+
+ sec('esse','2 · esse: “to be”','',tri(esse))+
+ sec('nominative','3 · Nouns: gender and the nominative','Every Latin noun belongs to a declension (its pattern of endings) and has a gender. Learn both with the word.',tri(nom))+
+ sec('accusative','4 · The accusative singular','',tri(acc))+
+ sec('order','5 · No articles, free word order','',tri(order))+
+ sec('adjectives','6 · Adjectives','',tri(adj))+
+ sec('practice-1','Practice','Pick an answer to see why it is right or wrong.',quizH('1',qs)))},
+{id:'lectio-2',nav:'Lectio II',html:head('Lectio II','Lectio secunda','Matches Lectio II in the book:',['Verbs: 3rd person plural present active, all conjugations','Nouns and adjectives: nominative and accusative plural','Neuter plural (a-/o- and 3rd declension)'])+body(
+ sec('v2','1 · The verb: they','One new ending: <b class="k-v">-nt</b>.',tri(v2))+
+ sec('nompl','2 · The nominative plural','',tri(nomPl))+
+ sec('accpl','3 · The accusative plural','',tri(accPl))+
+ sec('practice-2','Practice','',quizH('2',q2)))},
+{id:'lectio-3',nav:'Lectio III',html:head('Lectio III','Lectio tertia','Matches Lectio III in the book:',['Verbs: all persons, singular and plural, present active, all conjugations','Imperative singular and plural; present infinitive active','Vocative','Personal pronouns <i>ego, tū, nōs, vōs</i> (nominative and accusative)'])+body(
+ sec('pres','1 · The whole present tense','',tri(pres))+
+ sec('ppers','2 · Personal pronouns','',tri(ppers))+
+ sec('imp','3 · The imperative','',tri(imp))+
+ sec('inf','4 · The infinitive','',tri(inf))+
+ sec('voc','5 · The vocative','',tri(voc))+
+ sec('practice-3','Practice','',quizH('3',q3)))},
+{id:'lectio-4',nav:'Lectio IV',html:head('Lectio IV','Lectio quarta','Matches Lectio IV in the book:',['Nouns and adjectives: genitive singular and plural','Word formation: the suffix <i>-tās, -tātis</i>'])+body(
+ sec('gen','1 · The genitive','',tri(gen))+
+ sec('dict','2 · Reading a dictionary entry','',tri(dict))+
+ sec('tas','3 · Word building: -tās','',tri(tas))+
+ sec('practice-4','Practice','',quizH('4',q4)))},
+{id:'test-1',nav:'Test I–IV',html:head('Test I–IV','Repetitio','A mixed review of Lectiones I–IV, to go with the book’s first test. Aim for 10 out of 12 before moving on to Lectio V.')+body(
+ sec('test','Review questions','',quizH('t1',qt)))},
+{id:'endings',nav:'Endings',html:head('Endings','Tabulae','Every form so far in one place. These tables grow with each lesson.')+body(
+ sec('end-n','Nouns (Lectiones I–IV)','The dative and ablative arrive in Lectiones V and VI.',endNouns)+
+ sec('end-v','Verbs: present tense (Lectiones I–III)','',endVerbs)+
+ sec('end-p','Personal pronouns (Lectio III)','',endPron))},
+{id:'vocab',nav:'Vocabulary',html:head('Vocabulary','Verba','The words used on this page, lesson by lesson. Nouns are listed as in a dictionary: nominative, genitive, gender. You will understand the genitive form from Lectio IV; until then, it simply shows you the stem. Long vowels are marked. Learn the book’s own vocabulary for each lesson as well.')+body(vocabH)}];
+const pager=i=>`<div class="band pager"><div class="wrap">${i>0?`<a class="btn" href="#${views[i-1].id}">← ${views[i-1].nav}</a>`:'<span></span>'}${i<views.length-1?`<a class="btn" href="#${views[i+1].id}">${views[i+1].nav} →</a>`:''}</div></div>`;
+const mainEl=document.getElementById('main');
+mainEl.innerHTML=views.map((v,i)=>`<div class="view" id="${v.id}" hidden>${v.html}${pager(i)}</div>`).join('');
+document.getElementById('navlinks').innerHTML=views.map(v=>`<a href="#${v.id}">${v.nav}</a>`).join('');
+const route=scroll=>{const h=location.hash.slice(1);const v=views.find(x=>x.id===h)||views[0];
+ document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!==v.id);
+ document.querySelectorAll('#navlinks a').forEach(a=>a.getAttribute('href')==='#'+v.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const cur=document.querySelector('#navlinks a[aria-current]');if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'});
+ if(scroll){const nav=document.querySelector('nav.bar');window.scrollTo({top:mainEl.offsetTop-nav.offsetHeight+1})}};
+window.addEventListener('hashchange',()=>route(true));
+route(!!location.hash);
+
+/* hero */
+const en='The farmer praises the mistress.';
+const de='[n:Der] Bauer lobt [a:die] Herrin.';
+const las=['Agricol[n:a] domin[a:am] lauda[v:t].','Domin[a:am] agricol[n:a] lauda[v:t].','Lauda[v:t] agricol[n:a] domin[a:am].','Agricol[n:a] lauda[v:t] domin[a:am].'];
+const hows=['No articles at all. The endings do the work.','Object first, same meaning: -am still marks the object.','Verb first, for emphasis. Still the farmer praises.','Like English order, and still the same meaning.'];
+let hi=0;const hLa=document.getElementById('hLa'),hHow=document.getElementById('hHow');
+document.getElementById('hEn').innerHTML='<b class="k-n">The farmer</b> praises <b class="k-a">the mistress</b>.';
+document.getElementById('hDe').innerHTML=m(de);
+const showH=()=>{hLa.innerHTML=m(las[hi]);hHow.textContent=hows[hi]};showH();
+document.getElementById('shuffle').addEventListener('click',()=>{hi=(hi+1)%las.length;hLa.style.opacity=0;setTimeout(()=>{showH();hLa.style.opacity=1},180)});
+
+/* hide latin */
+const hb=document.getElementById('hideBtn');
+const setHide=on=>{document.body.classList.toggle('hide',on);hb.textContent=on?'Show Latin':'Hide Latin';hb.setAttribute('aria-pressed',on);document.querySelectorAll('.cell.la.shown').forEach(c=>c.classList.remove('shown'));try{localStorage.setItem('lat-hide',on?'1':'0')}catch(e){}};
+hb.addEventListener('click',()=>setHide(!document.body.classList.contains('hide')));
+try{if(localStorage.getItem('lat-hide')==='1')setHide(true)}catch(e){}
+const reveal=e=>{const c=e.target.closest('.cell.la');if(c&&document.body.classList.contains('hide'))c.classList.toggle('shown')};
+document.addEventListener('click',reveal);
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('la')){e.preventDefault();reveal(e)}});
+
+/* quiz */
+const upd=id=>{const box=document.querySelector(`[data-quiz="${id}"]`),n=box.querySelectorAll('.q.right').length;document.querySelector(`[data-score="${id}"]`).textContent=`Score: ${n} / ${quizzes[id].length}`};
+document.addEventListener('click',e=>{const b=e.target.closest('.opt');if(b){const qz=b.closest('[data-quiz]'),id=qz.dataset.quiz,q=quizzes[id][+b.dataset.i],box=b.closest('.q');if(box.classList.contains('done'))return;
+ const right=+b.dataset.o===q[3];box.classList.add('done');if(right)box.classList.add('right');b.classList.add(right?'ok':'no');if(!right)box.querySelector(`[data-o="${q[3]}"]`).classList.add('ok');
+ box.querySelector('.fb').textContent=(right?'Richtig. ':'Not quite. ')+q[4];upd(id);return}
+ const r=e.target.closest('[data-reset]');if(r){const id=r.dataset.reset,qz=document.querySelector(`[data-quiz="${id}"]`);qz.querySelectorAll('.q').forEach(x=>{x.classList.remove('done','right');x.querySelector('.fb').textContent=''});qz.querySelectorAll('.opt').forEach(o=>o.classList.remove('ok','no'));upd(id)}});
+}
+</script>
+</body>
+</html>
